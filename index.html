@@ -4,9 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Madamz Sweetcheeks ✨</title>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,900&display=swap" rel="stylesheet">
 <style>
-    .emo{-webkit-text-fill-color:initial;font-style:normal}
+.emo{-webkit-text-fill-color:initial;font-style:normal}
+.note{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(1.05rem,4vw,1.5rem)!important;line-height:1.8;
+  color:rgba(255,255,255,.9);background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-radius:30px;padding:clamp(22px,5vw,38px);max-width:560px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:fadeIn 1s forwards}
+.note .emo{font-style:normal}
 :root{
   --accent:#ff2d55; --accent-glow:rgba(255,45,85,.5); --rose:#ff8fa3; --royal-red:#6e0000;
   --bg-dark:#0a0a0b; --glass:rgba(255,255,255,.05); --glass-border:rgba(255,255,255,.1); --gold:#e9c46a;
@@ -19,7 +23,6 @@ body::before{content:"";position:fixed;inset:0;z-index:0;background:
   radial-gradient(ellipse at 50% -10%,rgba(110,0,0,.35),transparent 55%),
   radial-gradient(circle at center,#1a0a0c 0%,#050505 100%)}
 
-  
 /* ---- the original page transition ---- */
 .scene{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;display:flex;flex-direction:column;align-items:center;
   padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));text-align:center;
@@ -91,7 +94,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;background:
 #gallery>:first-child{margin-top:0}#gallery>:last-child{margin-bottom:0}
 .wall{display:flex;flex-wrap:wrap;justify-content:center;gap:36px 28px;max-width:1100px;margin:40px auto 44px}
 .pol{background:#fbf4ea;padding:12px 12px 16px;width:min(280px,84vw);box-shadow:0 14px 40px rgba(0,0,0,.6);transform:rotate(var(--r));
-  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;cursor:pointer;color:#3a1a22;position:relative;opacity:0;animation:pin .8s forwards}
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;cursor:pointer;color:#3a1a22;position:relative;opacity:0}
+#gallery.active .pol{animation:pin .9s .4s both}
 .pol::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;background:rgba(255,45,85,.5);transform:translateX(-50%) rotate(-3deg)}
 @media(hover:hover){.pol:hover{transform:rotate(0) scale(1.07);z-index:5;box-shadow:0 24px 70px var(--accent-glow)}}
 .pol.pop{transform:rotate(0) scale(1.1);z-index:5;box-shadow:0 24px 70px var(--accent-glow)}
@@ -124,7 +128,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;background:
 <button id="mute" aria-label="Mute or unmute music">♪</button>
 
 <section class="scene active" id="s-begin">
-  <h1 class="big">It's your b'day, Macy,<br>I celebrate you ❤</h1>
+  <h1 class="big">It's your b'day, Macy,<br>I celebrate you!
+  </h1>
   <p class="sub">Best with music. Turn your sound on.</p>
   <button class="go" id="beginBtn">Begin</button>
 </section>
@@ -140,7 +145,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;background:
 </section>
 
 <section class="scene" id="s-wish">
-  <h2 class="big" style="font-size:clamp(1.8rem,7vw,3.4rem);margin-bottom:22px" id="wishTitle"> Tap the star.</h2>
+  <h2 class="big" style="font-size:clamp(1.8rem,7vw,3.4rem);margin-bottom:22px" id="wishTitle">Tap the star.</h2>
   <button class="star" id="star" aria-label="Make a wish">✦</button>
   <button class="go" id="toLetter" style="opacity:0;pointer-events:none">Open your letter</button>
 </section>
@@ -163,12 +168,12 @@ body::before{content:"";position:fixed;inset:0;z-index:0;background:
 <section class="scene" id="s-final">
   <p class="fin" id="f1">You are one of a kind</p>
   <p class="fin" id="f2">The people around you are blessed.</p>
-  <p class="fin" id="f3">Thanks for being a blessing.</p>
-  <div class="sign" id="sign"></div>
-  <button class="go" id="replay" style="margin-top:36px;opacity:0;transition:opacity 1.5s">Replay </button>
+  <p class="fin" id="f3">Thanks for being a blessing ❤.</p>
+  <div class="sign" id="sign"></div> 
+  <button class="go" id="replay" style="margin-top:36px;opacity:0;transition:opacity 1.5s">Replay</button>
 </section>
 
-<audio id="song" loop preload="auto"><source src="Happy%20Birthday%20Prayers.mp3" type="audio/mpeg"></audio>
+<audio id="song" loop preload="auto"><source src="Madamz_sweetcheeks.mp3" type="audio/mpeg"></audio>
 
 <script>
 const NAME = "Mercy";
@@ -185,12 +190,12 @@ const LETTER = [
 ];
 const SIGNATURE = "Happy Birthday ❤";
 const PHOTOS = [
-  { src: "Mercy1.png",   cap: "Blessed ❤" },
+  { src: "Mercy1.png",  cap: "Blessed ❤" },
   { src: "Mercy2.jpg",  cap: "The Winner's smile" },
-  { src: "Mercy3.png", cap: "Always happy" },
-  { src: "Mercy4.png", cap: "Lovely ❤" },
-  { src: "Mercy4.jpg", cap: "Pure bliss ❤" },
-  { src: "Mercy6.png", cap: "Fruitful ❤" }
+  { src: "Mercy3.png",  cap: "Always happy" },
+  { src: "Mercy4.png",  cap: "Lovely ❤" },
+  { src: "Mercy4.jpg",  cap: "Pure bliss ❤" },
+  { src: "Mercy6.png",  cap: "Fruitful ❤" }
 ];
 
 const $ = id => document.getElementById(id);
@@ -289,7 +294,8 @@ $('nextBtn').onclick = () => { if (li < INTRO_LINES.length-1){ li++; runLines();
 
 $('star').onclick = async function(){
   this.classList.add('used'); this.disabled = true;
-    $('wishTitle').innerHTML = `I still remember you had to make me save your contact as Daisy before I knew your real name <span class="emo">😂</span>,anyways <span class="emo">😂😂</span>..`;
+  const w = $('wishTitle'); w.classList.remove('big'); w.classList.add('note');
+  w.innerHTML = `I still remember you had to make me save your contact as Daisy before I knew your real name <span class="emo">😂</span>, anyways <span class="emo">😂😂</span>…`;
   for (let i = 0; i < 7; i++) setTimeout(() => burst(innerWidth*(.15 + Math.random()*.7), innerHeight*(.15 + Math.random()*.5), 90), i*380);
   lanterns(mobile ? 10 : 16);
   await sleep(3200);
@@ -312,13 +318,13 @@ $('env').onclick = openEnv;
 $('env').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnv(); } };
 $('toGallery').onclick = () => { go('gallery'); buildWall(); };
 
-/* gallery */
+/* gallery: built right away so the photos download while she reads, then they all appear together */
 let built = false;
 function buildWall(){
   if (built) return; built = true;
   $('wall').innerHTML = PHOTOS.map((p, i) => {
     const r = ((i % 2 ? 1 : -1) * (1 + Math.random()*3)).toFixed(1) + 'deg';
-    return `<figure class="pol" style="--r:${r};animation-delay:${.6 + i*0.35}s"><img src="${p.src}" alt="${p.cap}"><p>${p.cap}</p></figure>`;
+    return `<figure class="pol" style="--r:${r}"><img src="${p.src}" alt="${p.cap}" decoding="async"><p>${p.cap}</p></figure>`;
   }).join('');
   document.querySelectorAll('.pol').forEach(el => el.onclick = () => {
     const was = el.classList.contains('pop');
@@ -326,6 +332,8 @@ function buildWall(){
     if (!was){ el.classList.add('pop'); const r = el.getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, 30); }
   });
 }
+buildWall();
+
 $('toFinale').onclick = async () => {
   go('s-final'); lanterns(10);
   $('sign').textContent = SIGNATURE;
